@@ -22,7 +22,7 @@ A high-frequency trading backtester for mean reversion strategies on cryptocurre
 
 - Python 3.10+
 - hftbacktest >= 2.4.0
-- Numba >= 0.60.0 (JIT compilation)
+- Numba >= 0.60.0
 - NumPy >= 2.0.0
 - Matplotlib, Pandas
 
@@ -35,42 +35,16 @@ hft_backtester/
 │   ├── strategy.py           # Mean reversion strategy logic
 │   ├── accelerated.py        # Numba JIT implementation
 │   └── analysis.py           # Performance analysis
-│
 ├── 2_lib/                    # Shared libraries
-│   └── indicators/           # Technical indicators (ADX, walls, volatility)
-│
+│   └── indicators/           # Technical indicators
 ├── 3_results/                # Backtest outputs
-│   ├── equity_curves/
-│   ├── trade_logs/
-│   └── visualizations/
-│
 ├── 4_tools/                  # Utilities
-│   └── benchmark_full.py     # Performance benchmarking
-│
 └── configs/                  # Strategy configurations
 ```
 
 ## Strategy
 
-Z-score based mean reversion with configurable parameters:
+Z-score based mean reversion:
 - **Entry**: Long when z < -threshold, Short when z > +threshold
 - **Exit**: Mean reversion to zero, trailing stop, or max hold time
 - **Filters**: ADX trend filter, order book wall detection, volatility filter
-
-## Results
-
-*Sample results from backtests - see `/results` folder*
-
-| Metric | Value |
-|--------|-------|
-| Test Period | ~12 days (300 files) |
-| Instrument | ETH Perpetual |
-| Execution | L2 orderbook simulation |
-
-## Related Work
-
-This is a public demonstration of HFT backtesting methodology built on the open-source hftbacktest library. Shows queue position modeling and realistic fill simulation for crypto perpetuals.
-
----
-
-*Note: This repository contains methodology and sample outputs. Full implementation available on request for interview purposes.*

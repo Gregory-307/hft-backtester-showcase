@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+
+# Data (don't commit large files)
+*.csv
+*.parquet
+*.npz
+data/
+
+# IDE
+.vscode/
+.idea/
+
+# Results (commit selectively)
+# results/
